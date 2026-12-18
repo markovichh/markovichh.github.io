@@ -3,271 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Обо мне</title>
+<title>markovich</title>
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    min-height: 100vh;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0a0a1a;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 13px;
+    color: #2b2b2b;
+    background: #e5ebf1;
+    line-height: 1.5;
+  }
+  a { color: #2b587a; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Шапка */
+  header {
+    background: #4a76a8;
+    border-bottom: 3px solid #3a5f8a;
+    height: 48px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    overflow-x: hidden;
-    position: relative;
+    padding: 0 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.2);
   }
-
-  /* Плавающие цветные "пятна" на фоне — создают эффект жидкости */
-  .blob {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.7;
-    z-index: 0;
-    animation: float 20s ease-in-out infinite;
-  }
-
-  .blob1 {
-    width: 500px; height: 500px;
-    background: #ff0080;
-    top: -150px; left: -100px;
-    animation-delay: 0s;
-  }
-  .blob2 {
-    width: 450px; height: 450px;
-    background: #7928ca;
-    bottom: -150px; right: -100px;
-    animation-delay: -7s;
-  }
-  .blob3 {
-    width: 400px; height: 400px;
-    background: #00d4ff;
-    top: 40%; left: 60%;
-    animation-delay: -14s;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(60px, -40px) scale(1.1); }
-    66% { transform: translate(-40px, 50px) scale(0.9); }
-  }
-
-  /* Стеклянная карточка */
-  .glass-card {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    width: 100%;
-    padding: 50px 45px;
-    border-radius: 32px;
-
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
-
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.4),
-      inset 0 1px 1px rgba(255, 255, 255, 0.4),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.1);
-
+  .logo {
+    font-weight: bold;
+    font-size: 18px;
     color: #fff;
-    animation: appear 1s cubic-bezier(0.16, 1, 0.3, 1);
+    letter-spacing: 1px;
+    text-shadow: 0 1px 0 rgba(0,0,0,.25);
   }
+  .logo span { color: #c5d9f1; }
 
-  @keyframes appear {
-    from { opacity: 0; transform: translateY(30px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
+  /* Каркас: сетка из двух колонок */
+  .wrap {
+    max-width: 900px;
+    margin: 16px auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 12px 16px;
+    align-items: stretch;
+    padding: 0 12px;
   }
+  aside, main { display: contents; }
 
-  /* Блик сверху карточки — усиливает стеклянность */
-  .glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg,
-      transparent,
-      rgba(255,255,255,0.8),
-      transparent);
-    border-radius: 32px 32px 0 0;
+  .avatar-box { grid-column: 1; grid-row: 1; }
+  .menu       { grid-column: 1; grid-row: 2; }
+
+  .main > .box:nth-child(1) { grid-column: 2; grid-row: 1; }
+  .main > .box:nth-child(2) { grid-column: 2; grid-row: 2; }
+  .main > .box:nth-child(n+3) { grid-column: 2; }
+
+  /* Левая колонка */
+  .avatar-box {
+    background: #fff;
+    border: 1px solid #c5d0dc;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
   }
-
   .avatar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin-bottom: 24px;
-    background: linear-gradient(135deg, #ff0080, #7928ca, #00d4ff);
+    width: 100%;
+    flex: 1;
+    min-height: 180px;
+    background: linear-gradient(135deg, #6b93c4, #4a76a8);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 40px;
-    font-weight: 700;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  }
-
-  h1 {
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-    background: linear-gradient(135deg, #ffffff, #d0d0ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .subtitle {
-    font-size: 17px;
-    color: rgba(255, 255, 255, 0.65);
-    margin-bottom: 32px;
-    font-weight: 400;
-  }
-
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg,
-      transparent,
-      rgba(255,255,255,0.25),
-      transparent);
-    margin: 28px 0;
-  }
-
-  .about p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 16px;
-  }
-
-  h2 {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    color: rgba(255, 255, 255, 0.95);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .tag {
-    padding: 8px 18px;
-    border-radius: 100px;
-    font-size: 14px;
-    font-weight: 500;
-
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    transition: all 0.3s ease;
-  }
-
-  .tag:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-  }
-
-  .links {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-
-  .link-btn {
-    flex: 1;
-    min-width: 140px;
-    padding: 14px 20px;
-    border-radius: 16px;
-    text-align: center;
-    text-decoration: none;
     color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
-
-    transition: all 0.3s ease;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,.3);
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  .link-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  .menu {
+    background: #fff;
+    border: 1px solid #c5d0dc;
+  }
+  .menu a {
+    display: block;
+    padding: 7px 12px;
+    border-bottom: 1px solid #e5ebf1;
+    font-size: 12.5px;
+  }
+  .menu a:last-child { border-bottom: none; }
+  .menu a:hover { background: #e5ebf1; text-decoration: none; }
+
+  /* Правая колонка */
+  .box {
+    background: #fff;
+    border: 1px solid #c5d0dc;
+  }
+  .box-title {
+    background: #e5ebf1;
+    border-bottom: 1px solid #c5d0dc;
+    padding: 6px 12px;
+    font-weight: bold;
+    color: #2b587a;
+    font-size: 12.5px;
+  }
+  .box-body { padding: 12px; }
+
+  .profile-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2b587a;
+    margin-bottom: 2px;
   }
 
-  @media (max-width: 600px) {
-    .glass-card { padding: 35px 25px; }
-    h1 { font-size: 30px; }
-    .links { flex-direction: column; }
+  .info-row {
+    display: flex;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e5ebf1;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { width: 130px; color: #666; flex-shrink: 0; }
+  .info-value { color: #2b2b2b; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill {
+    background: #e5ebf1;
+    border: 1px solid #c5d0dc;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: #2b587a;
+  }
+
+  .link-row { padding: 5px 0; border-bottom: 1px dashed #e5ebf1; }
+  .link-row:last-child { border-bottom: none; }
+  .link-row .ic {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: #4a76a8;
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+    line-height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  footer {
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+    padding: 20px 0;
+  }
+
+  @media (max-width: 680px) {
+    .wrap { display: block; }
+    aside, main { display: block; }
+    .menu { margin-top: 12px; }
+    .box { margin-bottom: 12px; }
+    .avatar-box { margin-bottom: 0; }
+    .avatar { min-height: 160px; max-width: 160px; margin: 0 auto; }
+    .info-row { flex-direction: column; }
+    .info-label { width: auto; }
   }
 </style>
 </head>
 <body>
 
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
+<header>
+  <div class="logo">mark<span>ovich</span></div>
+</header>
 
-  <div class="glass-card">
-    <div class="avatar">Я</div>
+<div class="wrap">
 
-    <h1>Ваше Имя</h1>
-    <div class="subtitle">Разработчик · Дизайнер · Мечтатель</div>
-
-    <div class="about">
-      <p>
-        Привет! Меня зовут <strong>Ваше Имя</strong>. Я создаю красивые и удобные
-        цифровые продукты. Люблю чистый код, эстетичные интерфейсы и эксперименты
-        с новыми технологиями.
-      </p>
-      <p>
-        Сейчас работаю над интересными проектами и всегда открыт к новым
-        знакомствам и коллаборациям.
-      </p>
+  <!-- Левая колонка -->
+  <aside class="side">
+    <div class="avatar-box">
+      <div class="avatar">
+        <img src="avatar.jpg" alt="Аватар">
+      </div>
     </div>
 
-    <div class="divider"></div>
+    <nav class="menu">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </aside>
 
-    <h2>Навыки</h2>
-    <div class="tags">
-      <span class="tag">HTML / CSS</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">React</span>
-      <span class="tag">UI/UX</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">Git</span>
+  <!-- Правая колонка -->
+  <main class="main">
+
+    <div class="box">
+      <div class="box-title">Профиль</div>
+      <div class="box-body">
+        <div class="profile-name">Markovich</div>
+        <div class="info-row">
+          <div class="info-label">День рождения</div>
+          <div class="info-value">3 февраля</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Город</div>
+          <div class="info-value">Санкт-Петербург</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Занятия</div>
+          <div class="info-value">Веб-разработка, вайбкодинг итд</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Статус</div>
+          <div class="info-value">In the process</div>
+        </div>
+      </div>
     </div>
 
-    <div class="divider"></div>
-
-    <h2>Связаться со мной</h2>
-    <div class="links">
-      <a class="link-btn" href="https://github.com/ваш_ник" target="_blank">GitHub</a>
-      <a class="link-btn" href="mailto:you@example.com">Email</a>
-      <a class="link-btn" href="https://t.me/ваш_ник" target="_blank">Telegram</a>
+    <div class="box" id="about">
+      <div class="box-title">Обо мне</div>
+      <div class="box-body">
+        <p>Транспортный любитель, фотограф, коллекционер, вайбкодер и хранитель семени.</p>
+        <p style="margin-top:8px;">С появлением нейросетей невероятно быстро стал погромистом со стажем 15 лет. Как так ‒ ума не приложу!</p>
+      </div>
     </div>
-  </div>
+
+    <div class="box" id="skills">
+      <div class="box-title">Навыки</div>
+      <div class="box-body">
+        <div class="skills">
+          <span class="skill">HTML5</span>
+          <span class="skill">CSS3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" id="projects">
+      <div class="box-title">Проекты</div>
+      <div class="box-body">
+        <div class="link-row"><span class="ic">1</span><a href="#">Реестр маршрутов СПб и ЛО</a></div>
+        <div class="link-row"><span class="ic">2</span><a href="#">Ретро-архив интерфейсов нулевых</a></div>
+        <div class="link-row"><span class="ic">3</span><a href="#">Калькулятор ипотеки на чистом JS</a></div>
+      </div>
+    </div>
+
+    <div class="box" id="contacts">
+      <div class="box-title">Контакты</div>
+      <div class="box-body">
+        <div class="link-row"><span class="ic">Vk</span><a href="#">vk.com/@pruvlenet</a></div>
+        <div class="link-row"><span class="ic">T</span><a href="#">t.me/@pruvlenet</a></div>
+        <div class="link-row"><span class="ic">G</span><a href="#">github.com/markovich</a></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>© 2026 markovich</footer>
 
 </body>
 </html>
